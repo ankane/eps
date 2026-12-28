@@ -7,7 +7,7 @@ jobs:
       matrix:
         include:
           - gemfile: Gemfile
-            ruby: "4.0"
+            ruby: 4.1
           - gemfile: Gemfile
             ruby: 3.4
           - gemfile: gemfiles/gslr.gemfile
@@ -16,7 +16,7 @@ jobs:
     env:
       BUNDLE_GEMFILE: ${{ matrix.gemfile }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - if: ${{ contains(matrix.gemfile, 'gsl') }}
         run: sudo apt-get install libgsl-dev
       - uses: ruby/setup-ruby@v1
